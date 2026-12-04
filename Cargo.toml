@@ -34,6 +34,7 @@ thiserror = "2"
 [dev-dependencies]
 lettre = { version = "0.11.24", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "aws-lc-rs", "webpki-roots", "hostname"] }
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+# Cargo.lock pins 0.6.4: 0.6.5 uses let chains (Rust 1.88) without declaring it, which breaks the MSRV job.
 wiremock = "0.6"
 
 [package.metadata.docs.rs]
