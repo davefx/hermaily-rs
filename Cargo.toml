@@ -12,7 +12,7 @@ documentation = "https://docs.rs/hermaily"
 readme = "README.md"
 keywords = ["hermaily", "email", "transactional", "webhook", "api"]
 categories = ["email", "api-bindings", "web-programming::http-client"]
-include = ["src/**/*.rs", "Cargo.toml", "README.md", "README.es.md", "CHANGELOG.md", "LICENSE"]
+include = ["src/**/*.rs", "examples/**/*.rs", "tests/**/*", "Cargo.toml", "README.md", "README.es.md", "CHANGELOG.md", "LICENSE"]
 
 [features]
 default = ["rustls"]
