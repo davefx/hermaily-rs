@@ -1,0 +1,40 @@
+[package]
+name = "hermaily"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Official Rust client for Hermaily, the EU-hosted transactional email service: send email, query messages and verify webhooks."
+license = "MIT"
+authors = ["David Marín Carreño <https://davefx.com>"]
+repository = "https://github.com/davefx/hermaily-rs"
+homepage = "https://hermaily.com/docs/"
+documentation = "https://docs.rs/hermaily"
+readme = "README.md"
+keywords = ["hermaily", "email", "transactional", "webhook", "api"]
+categories = ["email", "api-bindings", "web-programming::http-client"]
+include = ["src/**/*.rs", "Cargo.toml", "README.md", "README.es.md", "CHANGELOG.md", "LICENSE"]
+
+[features]
+default = ["rustls"]
+# HTTPS with rustls (aws-lc-rs provider, platform certificate verifier). No OpenSSL.
+# Without it, pass your own reqwest::Client built with the TLS backend you prefer.
+rustls = ["reqwest/rustls"]
+
+[dependencies]
+base64 = "0.22"
+hmac = "0.13"
+http = "1"
+reqwest = { version = "0.13", default-features = false, features = ["json"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+subtle = "2.6"
+thiserror = "2"
+
+[dev-dependencies]
+lettre = { version = "0.11.24", default-features = false, features = ["builder", "smtp-transport", "tokio1", "tokio1-rustls", "aws-lc-rs", "webpki-roots", "hostname"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+wiremock = "0.6"
+
+[package.metadata.docs.rs]
+all-features = true

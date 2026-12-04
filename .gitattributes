@@ -1,0 +1,2 @@
+# The webhook fixture is signed byte by byte: keep it exactly as is.
+tests/fixtures/*.json -text
